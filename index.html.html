@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KADAJ ALLIANCE L.L.C</title>
+<style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f7fa;
+      color:#1f2937;
+      line-height:1.6;
+    }
+
+    /* HERO SECTION */
+    .hero{
+      background:
+      linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.70)),
+      url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      min-height:100vh;
+      color:white;
+      position:relative;
+    }
+
+    .flag{
+      position:absolute;
+      top:90px;
+      right:60px;
+      width:180px;
+      animation:wave 4s infinite ease-in-out;
+      transform-origin:left center;
+    }
+
+    @keyframes wave{
+      0%{transform:rotate(0deg);}
+      25%{transform:rotate(2deg);}
+      50%{transform:rotate(0deg);}
+      75%{transform:rotate(-2deg);}
+      100%{transform:rotate(0deg);}
+    }
+
+    .top-bar{
+      background:#0f172a;
+      padding:12px 30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      font-size:14px;
+      color:#fff;
+      border-bottom:3px solid #2563eb;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:25px 50px;
+      background:rgba(0,0,0,0.45);
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:bold;
+      color:white;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+    }
+
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#60a5fa;
+    }
+
+    .hero-content{
+      max-width:900px;
+      padding:140px 60px;
+    }
+
+    .hero-content h1{
+      font-size:60px;
+      margin-bottom:20px;
+    }
+
+    .hero-content p{
+      font-size:20px;
+      margin-bottom:25px;
+    }
+
+    .btn{
+      display:inline-block;
+      background:#2563eb;
+      color:white;
+      padding:14px 28px;
+      border-radius:5px;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#1d4ed8;
+    }
+
+    section{
+      padding:80px 60px;
+    }
+
+    h2{
+      font-size:40px;
+      margin-bottom:25px;
+      color:#0f172a;
+    }
+
+    .about-box{
+      background:white;
+      padding:35px;
+      border-radius:10px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .services{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+      gap:25px;
+      margin-top:30px;
+    }
+
+    .service-card{
+      background:white;
+      padding:30px;
+      border-radius:10px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.08);
+      border-top:5px solid #2563eb;
+    }
+
+    .projects{
+      background:#eaf1fb;
+    }
+
+    .project-list{
+      background:white;
+      padding:30px;
+      border-radius:10px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .project-list ul{
+      padding-left:20px;
+    }
+
+    .project-list li{
+      margin-bottom:15px;
+      font-weight:500;
+    }
+
+    .clients{
+      text-align:center;
+    }
+
+    .client-logos{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(180px,1fr));
+      gap:30px;
+      margin-top:40px;
+    }
+
+    .client{
+      background:white;
+      padding:25px;
+      border-radius:10px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .client img{
+      width:90px;
+      height:90px;
+      object-fit:contain;
+      margin-bottom:15px;
+    }
+
+    .naics-table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:25px;
+      background:white;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .naics-table th,
+    .naics-table td{
+      padding:15px;
+      border:1px solid #d1d5db;
+      text-align:left;
+    }
+
+    .naics-table th{
+      background:#2563eb;
+      color:white;
+    }
+
+    .contact-section{
+      background:#0f172a;
+      color:white;
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+    }
+
+    .contact-info p{
+      margin-bottom:15px;
+      font-size:18px;
+    }
+
+    form{
+      background:white;
+      padding:30px;
+      border-radius:10px;
+    }
+
+    form input,
+    form textarea{
+      width:100%;
+      padding:14px;
+      margin-bottom:18px;
+      border:1px solid #cbd5e1;
+      border-radius:5px;
+      font-size:16px;
+    }
+
+    form button{
+      background:#2563eb;
+      color:white;
+      border:none;
+      padding:14px 24px;
+      font-size:16px;
+      border-radius:5px;
+      cursor:pointer;
+      width:100%;
+    }
+
+    form button:hover{
+      background:#1d4ed8;
+    }
+
+    footer{
+      background:#020617;
+      color:white;
+      text-align:center;
+      padding:25px;
+    }
+
+    .counter{
+      margin-top:10px;
+      font-size:18px;
+      color:#93c5fd;
+    }
+
+    @media(max-width:900px){
+
+      .hero-content h1{
+        font-size:40px;
+      }
+
+      .contact-grid{
+        grid-template-columns:1fr;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .hero-content{
+        padding:120px 30px;
+      }
+
+      section{
+        padding:60px 25px;
+      }
+
+      .flag{
+        width:120px;
+        right:20px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+<!-- TOP BAR -->
+<div class="top-bar">
+<div><strong>CAGE CODE:</strong> 9LV81</div>
+<div><strong>UNIQUE ENTITY ID:</strong> M54PY7L953Q4</div>
+</div>
+<!-- HERO -->
+<header class="hero">
+<!-- U.S FLAG -->
+<img alt="United States Flag" class="flag" src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg"/>
+<!-- NAV -->
+<nav>
+<div class="logo">KADAJ ALLIANCE L.L.C</div>
+<div class="nav-links">
+<a href="#home">Home</a>
+<a href="#about">About Us</a>
+<a href="#services">Our Service</a>
+<a href="#contact">Contact Us</a>
+</div>
+</nav>
+<!-- HERO CONTENT -->
+<div class="hero-content" id="home">
+<h1>Federal Government Contracting Excellence</h1>
+<p>
+        Women-Owned | Minority-Owned | Small Business Concern
+      </p>
+<p>
+        Delivering dependable federal contracting solutions,
+        construction support, equipment rentals, forestry services,
+        facility maintenance, and government procurement support
+        across the United States.
+      </p>
+<a class="btn" href="#contact">Contact Us</a>
+</div>
+</header>
+<!-- ABOUT -->
+<section id="about">
+<h2>About Kadaj Alliance</h2>
+<div class="about-box">
+<p>
+        Kadaj Alliance LLC is a dynamic and innovative federal government
+        contracting company located in California. Specializing in providing
+        a wide range of products and services to various government entities,
+        Kadaj Alliance LLC has established itself as a reliable and trusted
+        partner in the industry.
+      </p>
+<br/>
+<p>
+        As a women-owned, minority-owned, and small business concern,
+        we are committed to excellence, diversity, and the highest
+        standards of service.
+      </p>
+<br/>
+<h3>Our Mission</h3>
+<p>
+        Our mission is to deliver superior products and services that meet
+        the unique needs of our federal government clients. We aim to foster
+        long-term partnerships through our dedication to quality, integrity,
+        and customer satisfaction.
+      </p>
+<br/>
+<h3>Our Commitment</h3>
+<p>
+        We are dedicated to promoting diversity and inclusion in all operations.
+        Our experienced professionals bring extensive expertise to every project,
+        ensuring exceptional performance and customer satisfaction.
+      </p>
+<br/>
+<p>
+        We have 30+ contracts with several government agencies.
+      </p>
+<br/>
+<a class="btn" href="https://www.usaspending.gov/recipient/a75c57e1-351f-4714-7aad-e2462774be6e-C/latest" target="_blank">
+      View Federal Contract Awards
+      </a>
+</div>
+</section>
+<!-- SERVICES -->
+<section id="services">
+<h2>Our Services</h2>
+<div class="services">
+<div class="service-card">
+<h3>Facility Maintenance</h3>
+<p>
+          Comprehensive maintenance and janitorial support for
+          federal facilities and leased office spaces.
+        </p>
+</div>
+<div class="service-card">
+<h3>Portable Restroom Rentals</h3>
+<p>
+          Portable toilets, restroom trailers, and handwash station
+          rentals for government and commercial projects.
+        </p>
+</div>
+<div class="service-card">
+<h3>Forestry Services</h3>
+<p>
+          Hazardous tree removal, fuels management, forest fire
+          suppression, and forestry support activities.
+        </p>
+</div>
+<div class="service-card">
+<h3>Construction Support</h3>
+<p>
+          Site preparation, electrical, HVAC, plumbing,
+          and specialty trade services.
+        </p>
+</div>
+<div class="service-card">
+<h3>Equipment Rental</h3>
+<p>
+          Towable generators, fencing, protective equipment,
+          and specialty government project rentals.
+        </p>
+</div>
+<div class="service-card">
+<h3>Procurement Solutions</h3>
+<p>
+          Government sourcing and procurement support tailored
+          for federal contracting requirements.
+        </p>
+</div>
+</div>
+</section>
+<!-- PROJECTS -->
+<section class="projects">
+<h2>Projects &amp; Contract Performance</h2>
+<div class="project-list">
+<ul>
+<li>W912WJ24P0089 - Recreation Area Facility Maintenance</li>
+<li>N6470924P0045 - Portable Toilets &amp; Handwash Stations Rentals</li>
+<li>140P5224C0029 – Fort Donelson National Battlefield - Hazardous Tree and Limb Removal</li>
+<li>W912P525P0003 - USACE Nashville District - Janitorial Services for Leased Office</li>
+<li>FA524024P0016 – Portable Toilet and Handwash Stations Rentals</li>
+<li>1305M325A0006 - National Weather Service ER Hydrogen Supply, Delivery, and Tank Rental Multiple-Award BPA</li>
+<li>FA460025A0004 - Water Remediation BPA at Offutt Air Force Base</li>
+<li>70Z08425DCGA00001 - Preventive Maintenance, Inspection, and Testing Services for Fire Protection Systems at USCGA</li>
+<li>140802-25-0542 - Security Watchstander Service for NOAA Ship Alameda/San Francisco CA</li>
+<li>70Z03625Q0001 - Heat Pump Replacement at USCG Station Georgetown, SC</li>
+<li>3CA07084 - California Department of Forestry and Fire Protection - Protective Coveralls and Shop Supplies Rentals</li>
+<li>W50S8A25PA006 - Air Show Fence, NH USA</li>
+<li>BPA - Liquid Petroleum Gas - FA700025A0015, CO USA (Air Force Academy)</li>
+</ul>
+</div>
+</section>
+<!-- CLIENTS -->
+<section class="clients">
+<h2>Past &amp; Current Clients</h2>
+<div class="client-logos">
+<div class="client">
+
+<h3>U.S. Army Corps of Engineers</h3>
+</div>
+<div class="client">
+
+<h3>United States Air Force</h3>
+</div>
+<div class="client">
+
+<h3>United States Coast Guard</h3>
+</div>
+<div class="client">
+
+<h3>U.S. Department of Commerce</h3>
+</div>
+<div class="client">
+
+<h3>CAL FIRE</h3>
+</div>
+<div class="client">
+
+<h3>U.S. Department of Interior</h3>
+</div>
+</div>
+</section>
+<!-- NAICS -->
+<section>
+<h2>NAICS Codes</h2>
+<table class="naics-table">
+<tr>
+<th>NAICS Code</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>115310</td>
+<td>Support Activities for Forestry</td>
+</tr>
+<tr>
+<td>115310</td>
+<td>Forest Fire Suppression</td>
+</tr>
+<tr>
+<td>115310</td>
+<td>Fuels Management Services</td>
+</tr>
+<tr>
+<td>236220</td>
+<td>Commercial and Institutional Building Construction</td>
+</tr>
+<tr>
+<td>237310</td>
+<td>Highway, Street, and Bridge Construction</td>
+</tr>
+<tr>
+<td>238210</td>
+<td>Electrical Contractors and Other Wiring Installation Contractors</td>
+</tr>
+<tr>
+<td>238220</td>
+<td>Plumbing, Heating, and Air-Conditioning Contractors</td>
+</tr>
+<tr>
+<td>238910</td>
+<td>Site Preparation Contractors</td>
+</tr>
+<tr>
+<td>238990</td>
+<td>All Other Specialty Trade Services</td>
+</tr>
+<tr>
+<td>238990</td>
+<td>Building and Property Specialty Trade Services</td>
+</tr>
+</table>
+</section>
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+<h2 style="color:white;">Contact Us</h2>
+<div class="contact-grid">
+<div class="contact-info">
+<p><strong>Kadaj Alliance L.L.C</strong></p>
+<p>
+          2991 Sacramento St,<br/>
+          Berkeley, CA 94702,<br/>
+          United States
+        </p>
+<p>Phone: 916-579-2354 / 646-814-6205</p>
+<p>
+          Email: contactus@kadajalliancellc.info
+        </p>
+</div>
+<!-- CONTACT FORM -->
+<form>
+<input placeholder="Your Name" required="" type="text"/>
+<input placeholder="Your Email" required="" type="email"/>
+<input placeholder="Subject" type="text"/>
+<textarea placeholder="Your Message" rows="6"></textarea>
+<button type="submit">Send Message</button>
+</form>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<p>
+      © 2026 KADAJ ALLIANCE L.L.C | Federal Government Contracting Solutions
+    </p>
+<div class="counter">
+      Site Visits:
+      <span id="visitCount">0</span>
+</div>
+</footer>
+<!-- VISITOR COUNTER -->
+<script>
+
+    let count = localStorage.getItem("siteVisits");
+
+    if(count === null){
+      count = 1;
+    } else {
+      count = parseInt(count) + 1;
+    }
+
+    localStorage.setItem("siteVisits", count);
+
+    document.getElementById("visitCount").innerText = count;
+
+  </script>
+</body>
+</html>
